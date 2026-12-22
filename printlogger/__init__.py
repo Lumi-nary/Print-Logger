@@ -1,0 +1,1 @@
+"""Mandatory Windows print logging."""

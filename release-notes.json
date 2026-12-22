@@ -1,0 +1,8 @@
+{
+  "displayVersion": "v1.2.10",
+  "changelog": [
+    "Send Sharp MX-M356NV PCL6 jobs on RAW port 9100 without leaving a second Windows print job.",
+    "Confirm Sharp jobs still waiting from a previous day before they print.",
+    "Record Sharp queue and handoff details locally to help investigate repeat prints."
+  ]
+}

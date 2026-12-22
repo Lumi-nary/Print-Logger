@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print Logger · Employee workspace</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script></head>
+<body><header><div class="brand"><img src="/icon.svg" width="32" height="32" alt="">Print Logger</div><span class="header-line"></span><span class="workspace">Employee workspace</span><span id="demo" class="demo" hidden>Demo · simulated printing</span></header>
+<div id="warning" role="alert" hidden></div>
+<div id="workspace" class="layout"><aside>
+<div class="queue-heading"><h2>Print jobs</h2><span id="count" class="count">0</span>
+<button type="button" id="clearFinished" class="quiet" title="Clear canceled and sent jobs from this list" disabled>Clear all</button></div>
+<p id="queueStatus" class="hint" role="status"></p>
+<nav id="jobs" aria-label="Your print jobs"></nav></aside>
+<main><section id="empty"><h1>Your print queue</h1><p id="emptyText" role="status">Connecting to Print Logger…</p><p id="emptyVersion" class="hint" hidden></p></section>
+<div id="detail" hidden><div class="topline"><span class="eyebrow">Print log</span><span id="status" class="status"></span></div>
+<h1 id="title"></h1><p id="message" class="intro" role="status"></p>
+<form id="form"><div class="columns"><div class="primary">
+<section><h2>Request details</h2>
+<div class="pair"><label>Processed by<input id="owner" readonly></label><label>Date processed<input id="date" readonly></label></div>
+<fieldset><legend>Requested by <span>*</span></legend><div class="requester"><label><input type="radio" name="requesterMode" value="self" required>Myself</label>
+<label><input type="radio" name="requesterMode" value="another">Another employee</label></div></fieldset>
+<label id="employeeField" hidden>Requesting employee <span>*</span><select id="requester"></select></label>
+</section>
+<section><h2>Project</h2><fieldset><legend>Project type <span>*</span></legend><div id="projects" class="projects"></div></fieldset>
+<p id="office" class="info" hidden>Classified as Office.</p>
+<label>Client name <span>*</span><input id="clientName" maxlength="300" required></label>
+<label id="otherField" hidden>Other project type <span>*</span><input id="other" maxlength="300"></label>
+<label id="caseTitleField" hidden>Case title <span>*</span><input id="caseTitle" maxlength="300"></label>
+<label id="caseNoField" hidden>Case number <span>*</span><input id="caseNo" maxlength="300"></label>
+<label id="projectNameField" hidden>Project name <span>*</span><input id="projectName" maxlength="300"></label></section>
+<section><label>Notes <small>Optional</small><textarea id="notes" rows="3" maxlength="2000"></textarea></label></section></div>
+<div class="secondary"><section><h2>Print settings</h2><label>Processed in<input id="printer" readonly></label>
+<label>Document name <span>*</span><input id="document" required maxlength="300"></label>
+<label>Color mode<select id="color" required><option value="">Select the job’s mode</option><option>Black &amp; White</option><option>Colored</option></select></label>
+<label>Paper size<input id="paper" maxlength="300" required></label>
+<div class="pair"><label>No. of pages<input id="pages" type="number" min="1" max="1000000" step="1" required></label>
+<label>No. of copies<input id="copies" type="number" min="1" max="1000000" step="1" required></label></div>
+<p class="hint" id="countsHint"></p></section></div></div>
+<div id="formError" role="alert" hidden></div><footer><div class="footer-meta"><span id="footerText">Saved to Google Sheets before release</span><span id="appVersion" hidden></span></div><div class="footer-actions"><button type="button" id="cancel" class="quiet">Cancel job</button><button type="button" id="retry" hidden>Retry now</button><button id="submit" type="submit" class="solid">Submit and print</button></div></footer>
+</form></div></main></div>
+<dialog id="confirm"><h2>Cancel this print job?</h2><p>The held document will be discarded.</p><div class="dialog-actions"><button id="keep">Keep job</button><button id="discard" class="solid">Cancel job</button></div></dialog>
+</body></html>

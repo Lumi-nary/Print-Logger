@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Print Logger update</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/update.js" defer></script>
+</head>
+<body>
+  <header><div class="brand"><img src="/icon.svg" width="32" height="32" alt="">Print Logger</div></header>
+  <main class="update-window">
+    <h1 id="updateTitle">Checking for an update</h1>
+    <section id="updateDetails" hidden aria-labelledby="changelogTitle">
+      <h2 id="changelogTitle">Changelog</h2>
+      <ul id="changelog"></ul>
+    </section>
+    <p id="updateStatus" role="status"></p>
+    <div id="updateActions" class="dialog-actions" hidden>
+      <button type="button" id="cancelUpdate" class="quiet">Cancel</button>
+      <button type="button" id="installUpdate" class="solid">Update</button>
+    </div>
+    <div id="completeActions" class="dialog-actions" hidden>
+      <button type="button" id="doneUpdate" class="solid">Done</button>
+    </div>
+    <div id="deliveryActions" class="dialog-actions" hidden>
+      <button type="button" id="postponeDelivery" class="quiet">Later</button>
+      <button type="button" id="receiveDelivery" class="solid">Save file</button>
+    </div>
+    <div id="deliveryComplete" class="dialog-actions" hidden>
+      <button type="button" id="openDeliveryFolder" class="solid">Open folder</button>
+    </div>
+    <div id="noticeActions" class="dialog-actions" hidden>
+      <button type="button" id="acknowledgeNotice" class="solid">OK</button>
+    </div>
+  </main>
+</body>
+</html>
