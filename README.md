@@ -75,3 +75,7 @@ node tests/sheets.test.cjs
 ```
 
 Printer-specific behavior should be tested on actual hardware before reporting a new printer as supported.
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE). Originally created by [Lumi-nary](https://github.com/Lumi-nary). See [NOTICE](NOTICE) for attribution.

@@ -29,11 +29,17 @@ $folder = [IO.Path]::GetFullPath((Join-Path $tempRoot ('print-logger-employee-sm
 try {
     $method = $assembly.GetType('EmployeeSetup').GetMethod('ExtractPackage',[Reflection.BindingFlags]'NonPublic,Static')
     $null = $method.Invoke($null,[object[]]@($folder))
-    foreach ($entry in @('PrintLogger.exe','Install.ps1','SetupMaintenance.ps1','release.txt','PrintLogger-Assign-Employee.exe','_internal\printlogger\web\index.html')) {
+    foreach ($entry in @('PrintLogger.exe','Install.ps1','SetupMaintenance.ps1','release.txt','PrintLogger-Assign-Employee.exe','LICENSE','NOTICE','_internal\printlogger\web\index.html')) {
         if (!(Test-Path -LiteralPath (Join-Path $folder $entry))) { throw "Installer asset is missing: $entry" }
     }
     foreach ($name in 'Install.ps1','SetupMaintenance.ps1') {
         $source = Join-Path (Join-Path (Split-Path -Parent $PSScriptRoot) 'windows') $name
+        if ((Get-FileHash -LiteralPath $source).Hash -ne (Get-FileHash -LiteralPath (Join-Path $folder $name)).Hash) {
+            throw "The installer contains an outdated $name."
+        }
+    }
+    foreach ($name in 'LICENSE','NOTICE') {
+        $source = Join-Path (Split-Path -Parent $PSScriptRoot) $name
         if ((Get-FileHash -LiteralPath $source).Hash -ne (Get-FileHash -LiteralPath (Join-Path $folder $name)).Hash) {
             throw "The installer contains an outdated $name."
         }

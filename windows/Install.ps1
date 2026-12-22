@@ -137,6 +137,8 @@ New-Item -ItemType Directory -Path $install -Force | Out-Null
 $appFolder = Join-Path $install ('app-' + $release)
 # Compare all bundled runtime files so same-release repair can replace damaged dependencies.
 $runtimeFiles = @(Get-Item -LiteralPath (Join-Path $source 'PrintLogger.exe'),(Join-Path $source 'PrintLogger-Assign-Employee.exe'))
+$licenseFiles = @(Get-Item -LiteralPath (Join-Path $source 'LICENSE'),(Join-Path $source 'NOTICE') -ErrorAction SilentlyContinue)
+$runtimeFiles += $licenseFiles
 $runtimeFiles += @(Get-ChildItem -LiteralPath (Join-Path $source '_internal') -Recurse -File)
 if ($client.release -eq $release -and $existingTask) {
     $candidateFolder = Split-Path -Parent $existingTask.Actions[0].Execute
@@ -157,6 +159,7 @@ if (!$intact) {
     $stage = Join-Path $install ('staging-' + [guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Path $stage | Out-Null
     Copy-Item -LiteralPath (Join-Path $source 'PrintLogger.exe'),(Join-Path $source 'PrintLogger-Assign-Employee.exe') -Destination $stage
+    foreach ($file in $licenseFiles) { Copy-Item -LiteralPath $file.FullName -Destination $stage }
     Copy-Item -LiteralPath (Join-Path $source '_internal') -Destination $stage -Recurse
     Rename-Item -LiteralPath $stage -NewName (Split-Path -Leaf $appFolder)
 }

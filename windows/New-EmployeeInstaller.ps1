@@ -69,8 +69,10 @@ try {
     $archive = [IO.Compression.ZipFile]::Open($zip, [IO.Compression.ZipArchiveMode]::Create)
     try {
         $files = @(Get-Item -LiteralPath (Join-Path $folder 'PrintLogger.exe'),(Join-Path $folder 'Install.ps1'),(Join-Path $folder 'SetupMaintenance.ps1'),(Join-Path $folder 'release.txt'),(Join-Path $folder 'PrintLogger-Assign-Employee.exe'))
-        $notesFile = Join-Path $folder 'release-notes.json'
-        if (Test-Path -LiteralPath $notesFile -PathType Leaf) { $files += Get-Item -LiteralPath $notesFile }
+        foreach ($name in 'release-notes.json','LICENSE','NOTICE') {
+            $metadataFile = Join-Path $folder $name
+            if (Test-Path -LiteralPath $metadataFile -PathType Leaf) { $files += Get-Item -LiteralPath $metadataFile }
+        }
         $files += @(Get-ChildItem -LiteralPath (Join-Path $folder '_internal') -File -Recurse -Force)
         foreach ($file in $files) {
             $entry = $file.FullName.Substring($folder.Length + 1).Replace('\','/')

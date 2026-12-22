@@ -19,6 +19,7 @@ with tempfile.TemporaryDirectory(prefix="printlogger-package-") as temp:
     product = folder / "PrintLogger"
     for target, source in [("Code.gs","google-sheets/Code.gs"),("Install.ps1","windows/Install.ps1"),
                            ("New-WorkstationProfiles.ps1","windows/New-WorkstationProfiles.ps1"),
+                           ("LICENSE","LICENSE"),("NOTICE","NOTICE"),
                            ("_internal/printlogger/web/app.js","printlogger/web/app.js"),
                            ("_internal/printlogger/web/update.js","printlogger/web/update.js")]:
         assert (product/target).read_bytes() == (root/source).read_bytes()
