@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="202" viewBox="0 0 880 202" role="img" aria-labelledby="title description">
+  <title id="title">From a Windows app to the printer</title>
+  <desc id="description">Print Logger holds the document on the PC and opens a form. The employee completes it. Only signed log data goes to Google Sheets. Once Sheets confirms the entry, Print Logger sends the document to the selected Epson or Sharp printer. If Sheets is unavailable, Print Logger keeps the job and retries.</desc>
+  <rect width="880" height="202" rx="14" fill="#f5f8fb"/>
+  <g fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="#7891a8">
+      <path d="M158 42h124l-6-6m6 6-6 6M378 42h124l-6-6m6 6-6 6M598 42h124l-6-6m6 6-6 6"/>
+    </g>
+    <g stroke="#145999">
+      <g transform="translate(110 42)">
+        <rect x="-21" y="-16" width="42" height="32" rx="4"/>
+        <path d="M-21-6h42M-14-11h1m5 0h1M-13 1h14m-14 7h8"/>
+        <path d="M6 1l15 7-7 2-3 7z" fill="#d1e8ff"/>
+      </g>
+      <g transform="translate(330 42)">
+        <rect x="-15" y="-18" width="30" height="37" rx="3"/>
+        <rect x="-7" y="-21" width="14" height="7" rx="2" fill="#d1e8ff"/>
+        <path d="M-8-6H8M-8 1H2M-8 8h5"/>
+        <circle cx="13" cy="11" r="11" fill="#f5f8fb"/>
+        <path d="M10 7v8m6-8v8"/>
+      </g>
+    </g>
+    <g stroke="#08765b">
+      <g transform="translate(550 42)">
+        <rect x="-18" y="-17" width="35" height="34" rx="3"/>
+        <path d="M-18-7h35M-18 5h22M-6-7v24"/>
+        <circle cx="12" cy="10" r="12" fill="#d4f4e7"/>
+        <path d="M6 10l4 4 8-9"/>
+      </g>
+      <g transform="translate(770 42)">
+        <path d="M-13-9v-10h26v10"/>
+        <rect x="-21" y="-9" width="42" height="22" rx="4" fill="#d4f4e7"/>
+        <path d="M12-3h2M-13 5h26v15h-26z" fill="#f5f8fb"/>
+        <path d="M-7 12H7"/>
+      </g>
+    </g>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#172e46">
+    <g font-size="19" font-weight="bold">
+      <text x="110" y="93">Choose Print</text>
+      <text x="330" y="93">Complete the log</text>
+      <text x="550" y="93">Google Sheets</text>
+      <text x="770" y="93">Job released</text>
+    </g>
+    <g font-size="16" fill="#354f67">
+      <text x="110" y="118">Start from any<tspan x="110" dy="20">Windows app.</tspan></text>
+      <text x="330" y="118">Print Logger holds the<tspan x="330" dy="20">job and opens the form.</tspan></text>
+      <text x="550" y="118">Sheets confirms it saved<tspan x="550" dy="20">the signed log entry.</tspan></text>
+      <text x="770" y="118">Print Logger sends it to<tspan x="770" dy="20">your Epson or Sharp.</tspan></text>
+      <path stroke="#d2dee9" d="M30 156H850"/>
+      <text x="440" y="184">If Sheets is unavailable, Print Logger holds the document on your PC and retries automatically.</text>
+    </g>
+  </g>
+</svg>

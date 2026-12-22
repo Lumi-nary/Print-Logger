@@ -31,6 +31,7 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'windows\Install.ps1'),(Join-Pat
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'windows\New-WorkstationProfiles.ps1') -Destination $bundle -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'windows\New-EmployeeInstaller.ps1'),(Join-Path $PSScriptRoot 'windows\EmployeeSetup.cs') -Destination $bundle -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'README.md') -Destination $bundle -Force
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'assets') -Destination $bundle -Recurse -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'windows\Setup-PrintLoggerInbox.ps1') -Destination $bundle -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'windows\New-ReleaseCandidate.ps1') -Destination $bundle -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'google-sheets\Code.gs') -Destination $bundle -Force

@@ -2,6 +2,8 @@
 
 A Windows application for recording office print jobs in Google Sheets. It holds each job until the employee completes a print log, then sends the document to the printer after the log is saved.
 
+![Print Logger holds the document locally until Google Sheets confirms the employee’s log entry, then releases it to the selected printer.](assets/print-workflow.svg)
+
 ## Features
 
 - Captures print jobs and pre-fills detected page count, copies, paper size, and color.
