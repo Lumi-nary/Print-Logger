@@ -32,7 +32,8 @@ broker.json
 /skills/
 /.agents/
 /.superpowers/
-/docs/
+/docs/*
+!/docs/installation.md
 /graphify-out/
 /.graphifyignore
 /.graphifyrc

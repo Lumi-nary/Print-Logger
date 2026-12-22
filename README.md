@@ -28,36 +28,11 @@ Support for additional printer models and drivers is a goal for future developme
 
 ## Windows installation
 
-Choose the file you need from [v1.2.10 release assets](https://github.com/Lumi-nary/Print-Logger/releases/tag/v1.2.10).
+[Visual installation guide](docs/installation.md) · [Download v1.2.10](https://github.com/Lumi-nary/Print-Logger/releases/tag/v1.2.10)
 
-| Task | Download | What to do |
-| --- | --- | --- |
-| Set up an office | `PrintLogger-Office-Setup.exe` | Create a private installer using the steps below. |
-| Update or repair an enrolled PC | `PrintLogger-Employee-Setup.exe` | Choose **Update / repair** or **Repair** to keep the current printers. |
-| Change the assigned employee | `PrintLogger-Assign-Employee.exe` | Select the employee and click **Assign**. |
-| Remove Print Logger from a PC | `Uninstall.exe` | Follow the removal prompts. |
+Use **Office Setup** to create a private installer for new PCs. Use **Employee Setup** to update or repair an enrolled PC. The guide also covers employee assignment and removal.
 
-> **Security notice for v1.2.10**
->
-> VirusTotal flagged earlier unsigned local builds of setup (15/70 engines) and uninstall (8/70). These may be heuristic false positives. An independent Windows rebuild matched the original managed code and app bytecode. Local Microsoft Defender scans of rebuilt files found no threats. These checks do not prove safety. Fresh VirusTotal reports for the release files were unavailable at publication. If your antivirus flags a file, stop and ask IT to review it.
-
-### Set up the office once
-
-**Google Sheets** → **Apps Script** → **Office Setup** → **Private installer** → **Each new PC**
-
-1. Create a Google spreadsheet with a `Print Log` tab. Open **Extensions → Apps Script**, paste [Code.gs](google-sheets/Code.gs), save and run `setupEmployeeDirectory`.
-2. Open the separate employee directory linked in the execution log. In **Employees**, enter each employee’s name and work Gmail address and set **Active** to `TRUE`.
-3. In Apps Script, choose **Deploy → New deployment → Web app**. Run as the owner, allow **Anyone** and copy the web app URL ending in `/exec`.
-4. Open `PrintLogger-Office-Setup.exe`, paste the URL and click **Create private installer…**. Save `PrintLogger-Private-Office-Setup.exe`.
-5. Click **Copy** beside the hash. In Apps Script → **Project Settings → Script properties**, add `PRINT_LOG_SETUP_CODE_HASH`, paste the hash as its value and save.
-
-The public generator contains no office credentials. **Keep the generated installer private.** It contains your office URL and enrollment code. Keep signing keys, workbook IDs and deployment settings private too.
-
-### Enroll each new PC
-
-1. Install the Windows printer drivers. Run `PrintLogger-Private-Office-Setup.exe` as an administrator, check the printers to log and click **Install**.
-2. When **Assign Employee** opens, choose the active employee and click **Assign**.
-3. Print one test page through the **Print Logger -** queue. Complete the form and confirm the entry appears in **Print Log** and the page prints.
+> **Security notice** Earlier unsigned builds triggered antivirus detections. These may be false positives. The independent rebuild and local scans do not prove safety. If a file is flagged, stop and ask IT to review it. [Read the scan details](docs/installation.md).
 
 Optional Sharp reconciliation requires the remaining Sharp Apps Script files and a private `COPY_SCAN_SOURCE_ID` Script property for the copy/scan form response spreadsheet. Set the Windows user environment variable `PRINTLOGGER_SHARP_HOST` for the hardware utilities.
 

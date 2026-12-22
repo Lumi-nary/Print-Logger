@@ -32,6 +32,8 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'windows\New-WorkstationProfiles
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'windows\New-EmployeeInstaller.ps1'),(Join-Path $PSScriptRoot 'windows\EmployeeSetup.cs') -Destination $bundle -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'README.md'),(Join-Path $PSScriptRoot 'LICENSE'),(Join-Path $PSScriptRoot 'NOTICE') -Destination $bundle -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'assets') -Destination $bundle -Recurse -Force
+New-Item -ItemType Directory -Path (Join-Path $bundle 'docs') -Force | Out-Null
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'docs\installation.md') -Destination (Join-Path $bundle 'docs') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'windows\Setup-PrintLoggerInbox.ps1') -Destination $bundle -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'windows\New-ReleaseCandidate.ps1') -Destination $bundle -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'google-sheets\Code.gs') -Destination $bundle -Force
