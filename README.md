@@ -12,6 +12,10 @@ A Windows application for recording office print jobs in Google Sheets. It holds
 - Provides administrator tools for installation, printer maintenance, and workstation updates.
 - Includes optional Sharp tally reconciliation and panel utilities.
 
+## Employee form
+
+![Actual Print Logger employee form in demo mode, with fictional employee and document details](assets/employee-form-demo.png)
+
 ## Printer compatibility
 
 | Printer | Status |
